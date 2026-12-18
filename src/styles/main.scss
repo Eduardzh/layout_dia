@@ -9,6 +9,7 @@ body {
   background: $c-gray;
 }
 
+
 .header {
   background-color: $headerBgColor;
 
@@ -20,15 +21,27 @@ body {
     row-gap: 48px;
 
     width: 100vw;
-    height: 100vh;
   }
 
   &__main {
     grid-column: 1 / -1;
+    margin-top: 0;
   }
 
   &__bottom {
-    grid-column: 1 / -1;
+    display: flex;
+    height: 390px;
+    width: 320px;
+    border-radius: 30px;
+    margin-left: -($padding-inline-mobile);
+    background-image: url(/src/images/intro/intro-header.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    &-slider {
+      align-self: flex-end;
+      padding: $padding-inline-mobile;
+    }
   }
 }
 
@@ -51,86 +64,123 @@ body {
     align-items: center;
     justify-content: right;
   }
+
+  &__logo {
+    display: block;
+    width: 46px;
+
+    background-image: url(/src/images/logo/logo.png);
+    background-repeat: no-repeat;
+    background-size: 50%;
+    background-position: center;
+    height: 28px;
+  }
+
+  &__menu_button {
+    display: block;
+    background-image: url(/src/images/menu.svg);
+    width: 24px;
+    height: 24px;
+  }
+
+  &__menu:target {
+    .nav {
+      opacity: 1;
+      pointer-events: all;
+    }
+  }
 }
 
-.logo {
-  display: block;
-  width: 46px;
+.nav {
+  display: flex;
+  position: fixed;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  &__list {
+    display: flex;
+    padding: 0;
+    flex-direction: column;
+    list-style: none;
+  }
 
-  background-image: url(/src/images/logo/logo.png);
-  background-repeat: no-repeat;
-  background-size: 50%;
-  background-position: center;
-  height: 28px;
-}
+  &__link {
+    text-decoration: unset;
+    text-transform: uppercase;
+    color: #fff;
+  }
 
-.menu {
-  display: block;
-  background-image: url(/src/images/menu.svg);
-  width: 24px;
-  height: 24px;
 }
 
 .title {
-  font-family:
-    Poppopins,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    'Open Sans',
-    'Helvetica Neue',
-    sans-serif;
+  @include font-poppins;
+
+  margin: 0;
   font-weight: 600;
   font-size: 52px;
   line-height: 120%;
   letter-spacing: -2px;
   color: $textWhiteColor;
+
+  &--header {
+    padding-bottom: 32px;
+  }
+
+  &--slider {
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 100%;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 16px 0 8px;
+  }
+
+  &--about-us {
+  text-align: center;
+  color: #253757;
+  font-size: 32px;
+  line-height: 150%;
+  letter-spacing: 0px;
+  padding-bottom: 24px;
+  }
 }
 
 .paragraph {
-  font-family:
-    'Open Sans',
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    'Helvetica Neue',
-    sans-serif;
+
+  @include font-open-sans;
+
+  margin: 0;
   font-weight: 400;
   font-size: 18px;
   line-height: 150%;
   letter-spacing: 0;
   color: $textWhiteColor;
+
+  &--header {
+    padding-bottom: 72px;
+  }
+
+  &--slider {
+  font-size: 14px;
+  line-height: 140%;
+  }
+
+  &--about-us {
+    font-weight: 600;
+    font-size: 22px;
+    color: #6C788B;
+    text-align: center;
+  }
 }
 
 .button {
+  @include font-poppins;
+
   display: flex;
   color: $textWhiteColor;
   background-color: #2060f6;
   height: 50px;
   border-radius: 8px;
-  font-family:
-    Poppins,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    'Open Sans',
-    'Helvetica Neue',
-    sans-serif;
   font-weight: 600;
   font-size: 15px;
   line-height: 100%;
@@ -147,23 +197,31 @@ body {
   color: $textWhiteColor;
 
   &--hire-us {
+    @include font-poppins;
+
     text-transform: uppercase;
-    font-family:
-      Poppins,
-      system-ui,
-      -apple-system,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      Roboto,
-      Oxygen,
-      Ubuntu,
-      Cantarell,
-      'Open Sans',
-      'Helvetica Neue',
-      sans-serif;
     font-weight: 700;
     font-size: 13px;
     line-height: 150%;
     letter-spacing: 3px;
   }
+}
+
+.arrows {
+  display: flex;
+  gap: 16px;
+}
+
+.main {
+  background-color: #6C788B;
+  padding-top: 120px;
+  &__content {
+  display: grid;
+  row-gap: 120px;
+  }
+
+}
+
+.who-we-are {
+
 }
