@@ -24,6 +24,7 @@
 
 .container {
   padding-inline: 20px;
+  min-width: 320px;
 }
 
 @mixin on-tablet {

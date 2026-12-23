@@ -20,7 +20,7 @@ body {
     grid-template-rows: repeat(3, auto);
     row-gap: 48px;
 
-    width: 100vw;
+    //width: 100vw;
   }
 
   &__main {
@@ -30,19 +30,112 @@ body {
 
   &__bottom {
     display: flex;
+    padding-top: 240px;
+  }
+}
+
+.slider {
+    position: absolute;
+    width: 100vw;
+    right: 0;
+    bottom: 0;
+    scrollbar-width: 0;
+
+  &__list {
+  position: relative;
+  display: flex;
+  padding: 0;
+  margin: 0;
+  list-style-type: none;
+  anchor-name: --slider;
+  gap: 10vw;
+  overflow-x: scroll;
+  scroll-snap-type: x mandatory;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &::scroll-button(*) {
+  padding: 0;
+  display: flex;
+  position: absolute;
+  gap: 10px;
+  font-size: 2rem;
+  background: none;
+  color: black;
+  cursor: pointer;
+  border: unset;
+  }
+
+  &::scroll-button(left) {
+    left: 60px;
+    top: 280px;
+    content: url(/src/images/slider/arrow-left.svg);
+  }
+
+  &::scroll-button(right) {
+    left: 110px;
+    top: 280px;
+    content: url(/src/images/slider/arrow-right.svg);
+  }
+
+
+    &-item {
+    flex: 0 0 100%;
+    list-style: none;
+    text-decoration: none;
+    scroll-snap-align: center;
+    }
+  }
+
+  &__item-1 {
+    position: relative;
+    display: flex;
     height: 390px;
     width: 320px;
-    border-radius: 30px;
-    margin-left: -($padding-inline-mobile);
+    border-radius: 50px;
     background-image: url(/src/images/intro/intro-header.jpg);
     background-size: cover;
     background-repeat: no-repeat;
 
-    &-slider {
-      align-self: flex-end;
-      padding: $padding-inline-mobile;
+    &-wrapper {
+      position: absolute;
+      left: 40px;
+      bottom: 24px;
     }
   }
+
+  &__item-2 {
+    position: relative;
+    display: flex;
+    height: 390px;
+    width: 320px;
+    border-radius: 50px;
+    background-image: url(/src/images/intro/intro-header.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    &-wrapper {
+      position: absolute;
+      left: 40px;
+      bottom: 24px;
+    }
+  }
+}
+
+.nav {
+  display: flex;
+  position: fixed;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  &__list {
+    display: flex;
+    padding: 0;
+    flex-direction: column;
+    list-style: none;
+  }
+
 }
 
 .top-bar {
@@ -68,7 +161,6 @@ body {
   &__logo {
     display: block;
     width: 46px;
-
     background-image: url(/src/images/logo/logo.png);
     background-repeat: no-repeat;
     background-size: 50%;
@@ -89,27 +181,12 @@ body {
       pointer-events: all;
     }
   }
-}
 
-.nav {
-  display: flex;
-  position: fixed;
-  top: 0;
-  opacity: 0;
-  pointer-events: none;
-  &__list {
-    display: flex;
-    padding: 0;
-    flex-direction: column;
-    list-style: none;
-  }
-
-  &__link {
+    &__link {
     text-decoration: unset;
     text-transform: uppercase;
     color: #fff;
   }
-
 }
 
 .title {
@@ -140,7 +217,7 @@ body {
   color: #253757;
   font-size: 32px;
   line-height: 150%;
-  letter-spacing: 0px;
+  letter-spacing: 0;
   padding-bottom: 24px;
   }
 }
@@ -213,15 +290,11 @@ body {
 }
 
 .main {
-  background-color: #6C788B;
-  padding-top: 120px;
+  background-color: #eeeff0;
+  //padding-top: 320px;
   &__content {
   display: grid;
   row-gap: 120px;
   }
-
-}
-
-.who-we-are {
 
 }
